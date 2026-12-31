@@ -39,3 +39,8 @@ latex/*.snm
 latex/*.fls
 latex/*.fdb_latexmk
 latex/*.synctex.gz
+
+# Keep thesis docs & Overleaf package local only
+docs/
+latex/
+SIEVE_ML_Overleaf_Synopsis.zip

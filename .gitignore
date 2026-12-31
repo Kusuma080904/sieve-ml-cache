@@ -44,3 +44,9 @@ latex/*.synctex.gz
 docs/
 latex/
 SIEVE_ML_Overleaf_Synopsis.zip
+
+# Keep production library & live demo local only
+cache_sim/production.py
+demo_server.py
+web/
+tests/test_production.py

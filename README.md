@@ -62,6 +62,8 @@ All experiments run with deterministic seed `--seed 42` (`results/results.json`)
 
 ### 1. Object Hit Ratio (%) vs. Cache Capacity (`results/fig1_hit_ratio_vs_capacity.png`)
 
+![Hit Ratio vs Cache Capacity](results/fig1_hit_ratio_vs_capacity.png)
+
 Selected representative capacity points (40% train / 60% chronological test split):
 
 | Workload | Capacity | LRU | LFU | ARC | SIEVE | ML-LightGBM (Pool k=32) | Belady OPT |
@@ -129,6 +131,10 @@ Adds **4 algorithmic upgrades** closing the gap vs. LRB and prior work with zero
 4. **Adaptive Pool Sampling** — Scales batch size `m` dynamically with rolling miss rate (`min_sample_m=8` → `pool_size_k=32`).
 
 ### Verified Head-to-Head Results (`python -u run_sieve_ml_v2.py`, `results/sieve_ml_v2_evaluation.png`)
+
+![SIEVE-ML v2 Evaluation](results/sieve_ml_v2_evaluation.png)
+
+![Ghost Metadata Memory vs Trace Length](results/killer2_memory_vs_trace_len.png)
 
 | Policy | Zipf α=0.90 | Loop+10%Scan | Mixed+25%Scan | CDN ByteHR |
 |---|---:|---:|---:|---:|

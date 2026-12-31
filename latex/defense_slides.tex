@@ -1,0 +1,293 @@
+% =============================================================================
+% M.Tech Thesis Defense Presentation (16:9 Widescreen Beamer, Overleaf-Ready)
+% Compile on Overleaf: Menu -> Main document -> defense_slides.tex -> Recompile
+% =============================================================================
+\documentclass[aspectratio=169,10pt]{beamer}
+
+\usetheme{Boadilla}
+\usecolortheme{seahorse}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tabularx}
+
+\definecolor{PrimaryBlue}{RGB}{29,78,216}
+\definecolor{AccentGreen}{RGB}{16,185,129}
+\definecolor{AccentRed}{RGB}{220,38,38}
+\definecolor{SoftBg}{RGB}{239,246,255}
+
+\setbeamercolor{structure}{fg=PrimaryBlue}
+\setbeamercolor{frametitle}{bg=PrimaryBlue,fg=white}
+\setbeamercolor{title}{bg=PrimaryBlue,fg=white}
+\setbeamercolor{block title}{bg=PrimaryBlue,fg=white}
+\setbeamercolor{block body}{bg=SoftBg,fg=black}
+
+\graphicspath{{figures/}}
+
+\title[SIEVE-ML Defense]{\textbf{SIEVE-ML: Sub-Linear Metadata Sketching and Online Imitation Learning for Low-Overhead Cache Replacement under Concept Drift}}
+\subtitle{M.Tech CSE Thesis Defense Presentation}
+\author[Candidate Name]{Candidate Name \quad | \quad Roll No.: \underline{\hspace{2.4cm}} \\ \small Supervisor: \underline{\hspace{4.2cm}}}
+\institute[Dept.\ of CSE]{Department of Computer Science and Engineering \\ Advanced Data Structures and Algorithms / Systems Track}
+\date{December 2026}
+
+\begin{document}
+
+% -----------------------------------------------------------------------------
+% Slide 1: Title
+% -----------------------------------------------------------------------------
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% -----------------------------------------------------------------------------
+% Slide 2: Outline
+% -----------------------------------------------------------------------------
+\begin{frame}{Outline}
+  \begin{enumerate}\itemsep=0.6em
+    \item Motivation \& Core Research Gap
+    \item Problem Statement \& Research Objectives
+    \item Literature Positioning (\textbf{SIEVE-ML} vs.\ Prior Work)
+    \item Proposed Two-Tier \textbf{SIEVE-ML} Architecture \& Novel Contributions
+    \item Experimental Evaluation:
+      \begin{itemize}
+        \item Sub-Linear Sketch Accuracy \& $O(1)$ Memory Scaling
+        \item Adaptive \textbf{SIEVE-ML v2} (Hit Ratio, Loop/Scan, Concept Drift)
+        \item Speed Upgrade \& Tail Latency ($p_{50}/p_{95}/p_{99}/p_{99.9}$)
+      \end{itemize}
+    \item Production Drop-In Library \& Live Web Demo
+    \item Conclusion, Limitations \& Future Work
+  \end{enumerate}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+% Slide 3: Motivation
+% -----------------------------------------------------------------------------
+\begin{frame}{Why Cache Replacement Still Matters}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Real-World Systems Impact}
+        \begin{itemize}\itemsep=0.45em
+          \item Powers CDNs (Wikipedia, YouTube, Netflix), Redis/Memcached, and storage engines.
+          \item RAM is orders of magnitude smaller than the total object universe.
+          \item Every extra 1\% hit ratio cuts backend load, latency, and egress bandwidth.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{The Ideal Ceiling: Belady's OPT}
+        \begin{itemize}\itemsep=0.45em
+          \item Evicts the item whose \textbf{next request occurs farthest in the future}.
+          \item Requires future knowledge $\implies$ cannot run online.
+          \item Goal: \textbf{Imitate Belady's OPT online} with minimal RAM, CPU, and drift loss.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+% Slide 4: Core Research Gap
+% -----------------------------------------------------------------------------
+\begin{frame}{The Research Gap: Why Existing Policies Fall Short}
+  \begin{columns}[T]
+    \begin{column}{0.46\textwidth}
+      \begin{alertblock}{SIEVE (NSDI 2024)}
+        \begin{itemize}\itemsep=0.4em
+          \item Fast $O(1)$ single FIFO + visited bit + roving hand.
+          \item Strong scan resistance \& low CPU overhead.
+          \item \textbf{Gap:} Blind to \textbf{object sizes} and multi-step reuse patterns (suboptimal Byte HR, collapses on tight loops).
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+    \begin{column}{0.50\textwidth}
+      \begin{alertblock}{LRB (NSDI 2020) \& Deep ML Caches}
+        \begin{itemize}\itemsep=0.4em
+          \item \textbf{Unbounded Ghost RAM:} Exact evicted-key dicts grow $O(N)$ with trace length.
+          \item \textbf{Per-Miss ML Latency:} Calls GBDT/NN even on 1-hit scans.
+          \item \textbf{Concept Drift:} Static/blind retraining degrades under phase shifts.
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+% Slide 5: Problem Statement & Objectives
+% -----------------------------------------------------------------------------
+\begin{frame}{Problem Statement \& Research Objectives}
+  \begin{block}{Core Research Problem}
+    \emph{How can we combine the $O(1)$ scan-filtering speed of SIEVE with sketch-compressed, size-aware ML reuse prediction---achieving near-Belady Byte Hit Ratios with sub-linear RAM, reduced ML inference calls, and autonomous concept-drift recovery?}
+  \end{block}
+  \vspace{0.4em}
+  \small
+  \begin{enumerate}\itemsep=0.32em
+    \item \textbf{Two-Tier Hybrid Architecture:} SIEVE fast-path filter + ML slow-path main cache.
+    \item \textbf{Sub-Linear Metadata Engine:} Aging Count-Min Sketch + rotating Bloom Cascade ($O(1)$ RAM).
+    \item \textbf{Size-Aware Sampled-Pool Prediction:} Byte-weighted reuse prediction over $k$-item pool.
+    \item \textbf{Active Drift Adaptation:} Page-Hinkley monitor + local $O(W)$ Belady reservoir + Shadow guard.
+    \item \textbf{Comprehensive Evaluation:} Benchmark against 8 baselines + production drop-in library.
+  \end{enumerate}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+% Slide 6: Literature Positioning
+% -----------------------------------------------------------------------------
+\begin{frame}{Positioning Against Literature Survey}
+  \scriptsize
+  \begin{table}
+    \begin{tabularx}{\textwidth}{lXXX}
+      \toprule
+      \textbf{Feature / Metric} & \textbf{LRB (NSDI 2020)} & \textbf{SIEVE (NSDI 2024)} & \textbf{Proposed: SIEVE-ML v2} \\
+      \midrule
+      Core Mechanism & GBDT (Belady boundary) & FIFO queue + visited bit & Two-tier: Adaptive SIEVE + ML \\
+      Ghost Metadata RAM & $O(N)$ exact dict & None (1 bit/item) & \textbf{$O(1)$ Aging CMS + Bloom} \\
+      ML Inference Rate & Every cache miss & None ($O(1)$ ops) & Slow-path eviction only (\textbf{-38\% to -51\%}) \\
+      Object Size Aware & Yes (feature) & No (size-blind) & Yes ($\log(1+\text{size})$ weighted) \\
+      Offline Pre-Training & Required & Not required & \textbf{Zero pre-training required} \\
+      Drift Handling & Periodic blind & Passive demotion & \textbf{Page-Hinkley + Shadow guard} \\
+      \bottomrule
+    \end{tabularx}
+  \end{table}
+  \vspace{0.4em}
+  \footnotesize\textit{Also benchmarked against:} Hawkeye/Glider/Parrot (context), \textbf{W-TinyLFU} (ACM TOS'17), \textbf{LeCaR} (HotStorage'18), \textbf{ARC} (FAST'03), \textbf{LFU}, \textbf{LRU}, and \textbf{Belady OPT}.
+\end{frame}
+
+% -----------------------------------------------------------------------------
+% Slide 7: Architecture Diagram
+% -----------------------------------------------------------------------------
+\begin{frame}{Proposed Two-Tier SIEVE-ML Architecture}
+  \begin{center}
+    \includegraphics[width=0.92\textwidth,height=0.76\textheight,keepaspectratio]{sieve_ml_architecture.png}
+  \end{center}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+% Slide 8: Key Novel Contributions (v1 -> v2)
+% -----------------------------------------------------------------------------
+\begin{frame}{Four Algorithmic Contributions in SIEVE-ML v2}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{1. Sub-Linear Ghost Sketches}
+        \footnotesize Dual-aging \texttt{uint16} Count-Min Sketch (\texttt{>>= 1}) + rotating Bloom Cascade; evicted keys retain \textbf{zero dict entries}.
+      \end{block}
+      \begin{block}{2. Self-Tuning Fast-Path Ratio}
+        \footnotesize ARC-inspired \texttt{filter\_ratio} $\in [2\%, 25\%]$: expands during scan bursts, shrinks on tight loops.
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{3. Aged-Label Local Belady Oracle}
+        \footnotesize 50/50 fresh + aged candidate sampling with \textbf{right-censoring fix} prevents sentinel distortion on loops.
+      \end{block}
+      \begin{block}{4. Page-Hinkley + Shadow Guard}
+        \footnotesize Triggers local $O(W)$ retraining on shifts; virtual Shadow-SIEVE prevents worst-case regressions.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+% Slide 9: Result 1 - Sketch Ablation
+% -----------------------------------------------------------------------------
+\begin{frame}{Result 1: Sketch Accuracy vs.\ $O(1)$ Memory Scaling}
+  \begin{center}
+    \includegraphics[width=0.98\textwidth,height=0.66\textheight,keepaspectratio]{thesis_fig1_sketch_ablation.png}
+  \end{center}
+  \vspace{-0.3em}
+  \footnotesize \textbf{Takeaway:} Fixed \textbf{34~KB} sketch stays within \textbf{-0.29\%} (Zipf) and \textbf{-0.43\%} (Mixed) of exact ghost dicts, beats exact by \textbf{+1.78\%} on Loop+Scan, and uses only \textbf{0.47\%} of exact RAM at $N=40\text{k}$ unique objects.
+\end{frame}
+
+% -----------------------------------------------------------------------------
+% Slide 10: Result 2 - Killer Memory Footprint
+% -----------------------------------------------------------------------------
+\begin{frame}{Result 2: Ghost Metadata RAM vs.\ Trace Length}
+  \begin{center}
+    \includegraphics[width=0.84\textwidth,height=0.66\textheight,keepaspectratio]{killer2_memory_vs_trace_len.png}
+  \end{center}
+  \vspace{-0.3em}
+  \footnotesize \textbf{Takeaway:} At 400k requests (35\% scan traffic), exact LRB ghost dictionaries climb to \textbf{22.9~MB}, whereas SIEVE-ML's Aging CMS + Bloom Cascade stays strictly flat at \textbf{40~KB (99.83\% RAM saved)}.
+\end{frame}
+
+% -----------------------------------------------------------------------------
+% Slide 11: Result 3 - SIEVE-ML v2 Full Evaluation
+% -----------------------------------------------------------------------------
+\begin{frame}{Result 3: SIEVE-ML v2 Hit Ratio, Calls \& Concept Drift}
+  \begin{center}
+    \includegraphics[width=0.96\textwidth,height=0.68\textheight,keepaspectratio]{sieve_ml_v2_evaluation.png}
+  \end{center}
+  \vspace{-0.3em}
+  \footnotesize \textbf{Zero pre-training:} \textbf{59.35\%} on \texttt{Loop+10\%Scan} (beats offline LRB \textbf{56.57\%} with 38\% fewer calls); \textbf{45.68\%} on 4-phase drift (\textbf{+14.16\%} vs.\ LRU, \textbf{+12.50\%} vs.\ LRB); \textbf{51\% fewer ML calls} on \texttt{Mixed+25\%Scan}.
+\end{frame}
+
+% -----------------------------------------------------------------------------
+% Slide 12: Result 4 - Speed & Tail Latency
+% -----------------------------------------------------------------------------
+\begin{frame}{Result 4: Speed Upgrade \& Tail Latency ($p_{50}/p_{95}/p_{99}$)}
+  \begin{center}
+    \includegraphics[width=0.98\textwidth,height=0.66\textheight,keepaspectratio]{speed_upgrade_tail_latency.png}
+  \end{center}
+  \vspace{-0.3em}
+  \footnotesize \textbf{After \texttt{cProfile}-guided optimization} (C-backed \texttt{array('H')} + Kirsch-Mitzenmacher double hashing): \textbf{SIEVE-ML v2} runs \textbf{5.7$\times$ faster} (7{,}548~req/s, p99.9 28\% below LRB); \textbf{SIEVE-ML (Ridge)} hits \textbf{26{,}185~req/s} (\textbf{2.93$\times$} vs.\ LRB, p50 = 5.9~$\mu$s, 59.67\% Zipf HR).
+\end{frame}
+
+% -----------------------------------------------------------------------------
+% Slide 13: Production Library & Live Demo
+% -----------------------------------------------------------------------------
+\begin{frame}{Production Drop-In Library \& Live Defense Demo}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \begin{block}{\texttt{cache\_sim/production.py}}
+        \footnotesize
+        \begin{itemize}\itemsep=0.35em
+          \item Thread-safe \texttt{get / put / delete / clear}
+          \item TTL expiry + count/byte budgets
+          \item \texttt{@cache.cached(ttl=60)} decorator
+          \item Live $p_{50}/p_{95}/p_{99}$ \& sketch RAM stats
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{block}{\texttt{demo\_server.py} (Live Dashboard)}
+        \footnotesize
+        \begin{itemize}\itemsep=0.35em
+          \item Zero-dependency \texttt{ThreadingHTTPServer}
+          \item Live side-by-side: \textbf{SIEVE-ML v2}, W-TinyLFU, SIEVE, LRU
+          \item Interactive bursts: Zipf, Loop, Scan Flood, Drift
+          \item Verified: \textbf{28/28 pytest tests passing}
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vspace{0.6em}
+  \begin{center}
+    \texttt{\small python demo\_server.py --port 8080 --capacity 140} \quad $\rightarrow$ \quad \texttt{http://localhost:8080}
+  \end{center}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+% Slide 14: Conclusion & Q&A
+% -----------------------------------------------------------------------------
+\begin{frame}{Conclusion \& Future Work}
+  \begin{block}{Key Achievements}
+    \begin{itemize}\itemsep=0.35em
+      \item \textbf{99.83\%} ghost metadata RAM savings with sub-linear $O(1)$ aging sketches.
+      \item \textbf{59.35\%} Loop+Scan HR (beats offline LRB) \& \textbf{45.68\%} on 4-phase concept drift with \textbf{zero offline pre-training}.
+      \item \textbf{5.7$\times$} faster Python sketch hot path; \textbf{2.93$\times$} higher throughput than LRB with Ridge backend.
+      \item Complete reproducible codebase, 28/28 passing tests, Overleaf synopsis, and live web demo.
+    \end{itemize}
+  \end{block}
+  \vspace{0.3em}
+  \footnotesize \textbf{Future Work:} Multi-million-request Wikimedia CDN \& MSR Cambridge evaluation, C++/Rust SIMD fast-path port for sub-microsecond tail latency, and Redis/Envoy integration.
+  \vspace{0.8em}
+  \begin{center}
+    \Large \textbf{\textcolor{PrimaryBlue}{Thank You! Questions \& Discussion}}
+  \end{center}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,7 @@
+policy,overall_hr_pct,retrain_count
+LRU,41.86333333333334,0
+SIEVE,44.51,0
+ARC,44.84,0
+ML-LightGBM (Static),41.10666666666667,0
+ML-LightGBM (Adaptive),45.873333333333335,2
+Belady OPT,64.41333333333333,0

@@ -1,0 +1,1981 @@
+{
+  "feature_names": [
+    "log_recency",
+    "freq_total",
+    "edc_short",
+    "edc_long",
+    "log_delta_1",
+    "log_delta_2",
+    "log_delta_3",
+    "log_mean_delta",
+    "log_delta_std",
+    "delta_trend",
+    "log_size",
+    "seen_before"
+  ],
+  "experiment_1": {
+    "workloads": {
+      "zipf": {
+        "title": "Zipfian (\u03b1 = 0.90)",
+        "num_unique": 1371,
+        "rows": [
+          {
+            "workload": "zipf",
+            "capacity_pct": 1.0,
+            "capacity_objs": 14,
+            "policy": "LRU",
+            "hit_ratio_pct": 14.7,
+            "eviction_us": 1.126748523853236
+          },
+          {
+            "workload": "zipf",
+            "capacity_pct": 1.0,
+            "capacity_objs": 14,
+            "policy": "LFU",
+            "hit_ratio_pct": 27.925,
+            "eviction_us": 1.7015033070756522
+          },
+          {
+            "workload": "zipf",
+            "capacity_pct": 1.0,
+            "capacity_objs": 14,
+            "policy": "ARC",
+            "hit_ratio_pct": 27.1,
+            "eviction_us": 4.09059232288429
+          },
+          {
+            "workload": "zipf",
+            "capacity_pct": 1.0,
+            "capacity_objs": 14,
+            "policy": "SIEVE",
+            "hit_ratio_pct": 28.958333333333336,
+            "eviction_us": 1.2794135157510507
+          },
+          {
+            "workload": "zipf",
+            "capacity_pct": 1.0,
+            "capacity_objs": 14,
+            "policy": "ML-LightGBM (Pool k=32)",
+            "hit_ratio_pct": 30.316666666666663,
+            "eviction_us": 176.70699634362717
+          },
+          {
+            "workload": "zipf",
+            "capacity_pct": 1.0,
+            "capacity_objs": 14,
+            "policy": "Belady OPT",
+            "hit_ratio_pct": 37.38333333333333,
+            "eviction_us": 0.3533137312502518
+          },
+          {
+            "workload": "zipf",
+            "capacity_pct": 2.0,
+            "capacity_objs": 27,
+            "policy": "LRU",
+            "hit_ratio_pct": 22.558333333333334,
+            "eviction_us": 0.425298499264345
+          },
+          {
+            "workload": "zipf",
+            "capacity_pct": 2.0,
+            "capacity_objs": 27,
+            "policy": "LFU",
+            "hit_ratio_pct": 34.40833333333334,
+            "eviction_us": 0.6181171717432914
+          },
+          {
+            "workload": "zipf",
+            "capacity_pct": 2.0,
+            "capacity_objs": 27,
+            "policy": "ARC",
+            "hit_ratio_pct": 34.125,
+            "eviction_us": 1.5755343485969973
+          },
+          {
+            "workload": "zipf",
+            "capacity_pct": 2.0,
+            "capacity_objs": 27,
+            "policy": "SIEVE",
+            "hit_ratio_pct": 35.78333333333333,
+            "eviction_us": 0.5162988477931598
+          },
+          {
+            "workload": "zipf",
+            "capacity_pct": 2.0,
+            "capacity_objs": 27,
+            "policy": "ML-LightGBM (Pool k=32)",
+            "hit_ratio_pct": 37.016666666666666,
+            "eviction_us": 200.2360810498976
+          },
+          {
+            "workload": "zipf",
+            "capacity_pct": 2.0,
+            "capacity_objs": 27,
+            "policy": "Belady OPT",
+            "hit_ratio_pct": 45.78333333333333,
+            "eviction_us": 0.4154164988239509
+          },
+          {
+            "workload": "zipf",
+            "capacity_pct": 5.0,
+            "capacity_objs": 69,
+            "policy": "LRU",
+            "hit_ratio_pct": 35.825,
+            "eviction_us": 0.3859498978885965
+          },
+          {
+            "workload": "zipf",
+            "capacity_pct": 5.0,
+            "capacity_objs": 69,
+            "policy": "LFU",
+            "hit_ratio_pct": 45.108333333333334,
+            "eviction_us": 0.6027023572516004
+          },
+          {
+            "workload": "zipf",
+            "capacity_pct": 5.0,
+            "capacity_objs": 69,
+            "policy": "ARC",
+            "hit_ratio_pct": 45.06666666666666,
+            "eviction_us": 1.8108765518652203
+          },
+          {
+            "workload": "zipf",
+            "capacity_pct": 5.0,
+            "capacity_objs": 69,
+            "policy": "SIEVE",
+            "hit_ratio_pct": 45.79166666666667,
+            "eviction_us": 0.5563105428612846
+          },
+          {
+            "workload": "zipf",
+            "capacity_pct": 5.0,
+            "capacity_objs": 69,
+            "policy": "ML-LightGBM (Pool k=32)",
+            "hit_ratio_pct": 47.983333333333334,
+            "eviction_us": 256.84711638724957
+          },
+          {
+            "workload": "zipf",
+            "capacity_pct": 5.0,
+            "capacity_objs": 69,
+            "policy": "Belady OPT",
+            "hit_ratio_pct": 58.266666666666666,
+            "eviction_us": 0.5068892109826707
+          },
+          {
+            "workload": "zipf",
+            "capacity_pct": 8.0,
+            "capacity_objs": 110,
+            "policy": "LRU",
+            "hit_ratio_pct": 43.18333333333334,
+            "eviction_us": 0.38017004460039533
+          },
+          {
+            "workload": "zipf",
+            "capacity_pct": 8.0,
+            "capacity_objs": 110,
+            "policy": "LFU",
+            "hit_ratio_pct": 51.425,
+            "eviction_us": 0.6700805409960506
+          },
+          {
+            "workload": "zipf",
+            "capacity_pct": 8.0,
+            "capacity_objs": 110,
+            "policy": "ARC",
+            "hit_ratio_pct": 51.083333333333336,
+            "eviction_us": 1.921959053185567
+          },
+          {
+            "workload": "zipf",
+            "capacity_pct": 8.0,
+            "capacity_objs": 110,
+            "policy": "SIEVE",
+            "hit_ratio_pct": 51.63333333333333,
+            "eviction_us": 0.4890246529723912
+          },
+          {
+            "workload": "zipf",
+            "capacity_pct": 8.0,
+            "capacity_objs": 110,
+            "policy": "ML-LightGBM (Pool k=32)",
+            "hit_ratio_pct": 53.09166666666667,
+            "eviction_us": 255.4801380116844
+          },
+          {
+            "workload": "zipf",
+            "capacity_pct": 8.0,
+            "capacity_objs": 110,
+            "policy": "Belady OPT",
+            "hit_ratio_pct": 64.85833333333333,
+            "eviction_us": 0.5769265079303236
+          },
+          {
+            "workload": "zipf",
+            "capacity_pct": 12.0,
+            "capacity_objs": 165,
+            "policy": "LRU",
+            "hit_ratio_pct": 49.90833333333333,
+            "eviction_us": 0.3774414620481678
+          },
+          {
+            "workload": "zipf",
+            "capacity_pct": 12.0,
+            "capacity_objs": 165,
+            "policy": "LFU",
+            "hit_ratio_pct": 56.666666666666664,
+            "eviction_us": 0.5502500705635891
+          },
+          {
+            "workload": "zipf",
+            "capacity_pct": 12.0,
+            "capacity_objs": 165,
+            "policy": "ARC",
+            "hit_ratio_pct": 56.55833333333333,
+            "eviction_us": 1.5988682960184195
+          },
+          {
+            "workload": "zipf",
+            "capacity_pct": 12.0,
+            "capacity_objs": 165,
+            "policy": "SIEVE",
+            "hit_ratio_pct": 56.733333333333334,
+            "eviction_us": 0.6097074337439965
+          },
+          {
+            "workload": "zipf",
+            "capacity_pct": 12.0,
+            "capacity_objs": 165,
+            "policy": "ML-LightGBM (Pool k=32)",
+            "hit_ratio_pct": 57.699999999999996,
+            "eviction_us": 243.95719064337953
+          },
+          {
+            "workload": "zipf",
+            "capacity_pct": 12.0,
+            "capacity_objs": 165,
+            "policy": "Belady OPT",
+            "hit_ratio_pct": 70.35833333333333,
+            "eviction_us": 0.657576527331304
+          },
+          {
+            "workload": "zipf",
+            "capacity_pct": 18.0,
+            "capacity_objs": 247,
+            "policy": "LRU",
+            "hit_ratio_pct": 57.550000000000004,
+            "eviction_us": 0.3714174623474988
+          },
+          {
+            "workload": "zipf",
+            "capacity_pct": 18.0,
+            "capacity_objs": 247,
+            "policy": "LFU",
+            "hit_ratio_pct": 63.349999999999994,
+            "eviction_us": 0.5182131964809897
+          },
+          {
+            "workload": "zipf",
+            "capacity_pct": 18.0,
+            "capacity_objs": 247,
+            "policy": "ARC",
+            "hit_ratio_pct": 62.05833333333334,
+            "eviction_us": 1.4518782885713666
+          },
+          {
+            "workload": "zipf",
+            "capacity_pct": 18.0,
+            "capacity_objs": 247,
+            "policy": "SIEVE",
+            "hit_ratio_pct": 63.4,
+            "eviction_us": 0.4744764611647483
+          },
+          {
+            "workload": "zipf",
+            "capacity_pct": 18.0,
+            "capacity_objs": 247,
+            "policy": "ML-LightGBM (Pool k=32)",
+            "hit_ratio_pct": 62.975,
+            "eviction_us": 238.63859968408758
+          },
+          {
+            "workload": "zipf",
+            "capacity_pct": 18.0,
+            "capacity_objs": 247,
+            "policy": "Belady OPT",
+            "hit_ratio_pct": 75.71666666666667,
+            "eviction_us": 0.7967743878786541
+          },
+          {
+            "workload": "zipf",
+            "capacity_pct": 25.0,
+            "capacity_objs": 343,
+            "policy": "LRU",
+            "hit_ratio_pct": 64.21666666666667,
+            "eviction_us": 0.3632276652326168
+          },
+          {
+            "workload": "zipf",
+            "capacity_pct": 25.0,
+            "capacity_objs": 343,
+            "policy": "LFU",
+            "hit_ratio_pct": 68.48333333333333,
+            "eviction_us": 0.5861981947956059
+          },
+          {
+            "workload": "zipf",
+            "capacity_pct": 25.0,
+            "capacity_objs": 343,
+            "policy": "ARC",
+            "hit_ratio_pct": 66.95,
+            "eviction_us": 1.4291223721175754
+          },
+          {
+            "workload": "zipf",
+            "capacity_pct": 25.0,
+            "capacity_objs": 343,
+            "policy": "SIEVE",
+            "hit_ratio_pct": 68.48333333333333,
+            "eviction_us": 0.578900089951371
+          },
+          {
+            "workload": "zipf",
+            "capacity_pct": 25.0,
+            "capacity_objs": 343,
+            "policy": "ML-LightGBM (Pool k=32)",
+            "hit_ratio_pct": 67.96666666666667,
+            "eviction_us": 247.667325780757
+          },
+          {
+            "workload": "zipf",
+            "capacity_pct": 25.0,
+            "capacity_objs": 343,
+            "policy": "Belady OPT",
+            "hit_ratio_pct": 79.71666666666667,
+            "eviction_us": 0.6480280173316463
+          }
+        ]
+      },
+      "loop": {
+        "title": "Looping + 10% Scan (L = 220)",
+        "num_unique": 1379,
+        "rows": [
+          {
+            "workload": "loop",
+            "capacity_pct": 2.0,
+            "capacity_objs": 28,
+            "policy": "LRU",
+            "hit_ratio_pct": 0.0,
+            "eviction_us": 0.43404152772078913
+          },
+          {
+            "workload": "loop",
+            "capacity_pct": 2.0,
+            "capacity_objs": 28,
+            "policy": "LFU",
+            "hit_ratio_pct": 0.0,
+            "eviction_us": 0.5967331962892786
+          },
+          {
+            "workload": "loop",
+            "capacity_pct": 2.0,
+            "capacity_objs": 28,
+            "policy": "ARC",
+            "hit_ratio_pct": 0.0,
+            "eviction_us": 1.2618249262838315
+          },
+          {
+            "workload": "loop",
+            "capacity_pct": 2.0,
+            "capacity_objs": 28,
+            "policy": "SIEVE",
+            "hit_ratio_pct": 0.0,
+            "eviction_us": 0.5712915299227461
+          },
+          {
+            "workload": "loop",
+            "capacity_pct": 2.0,
+            "capacity_objs": 28,
+            "policy": "ML-LightGBM (Pool k=32)",
+            "hit_ratio_pct": 6.550000000000001,
+            "eviction_us": 172.73562508077958
+          },
+          {
+            "workload": "loop",
+            "capacity_pct": 2.0,
+            "capacity_objs": 28,
+            "policy": "Belady OPT",
+            "hit_ratio_pct": 11.433333333333334,
+            "eviction_us": 0.17746517935604428
+          },
+          {
+            "workload": "loop",
+            "capacity_pct": 4.0,
+            "capacity_objs": 55,
+            "policy": "LRU",
+            "hit_ratio_pct": 0.0,
+            "eviction_us": 0.3862582428458457
+          },
+          {
+            "workload": "loop",
+            "capacity_pct": 4.0,
+            "capacity_objs": 55,
+            "policy": "LFU",
+            "hit_ratio_pct": 0.0,
+            "eviction_us": 0.5522250139620155
+          },
+          {
+            "workload": "loop",
+            "capacity_pct": 4.0,
+            "capacity_objs": 55,
+            "policy": "ARC",
+            "hit_ratio_pct": 0.0,
+            "eviction_us": 1.263583234200875
+          },
+          {
+            "workload": "loop",
+            "capacity_pct": 4.0,
+            "capacity_objs": 55,
+            "policy": "SIEVE",
+            "hit_ratio_pct": 0.0,
+            "eviction_us": 0.48760818026494235
+          },
+          {
+            "workload": "loop",
+            "capacity_pct": 4.0,
+            "capacity_objs": 55,
+            "policy": "ML-LightGBM (Pool k=32)",
+            "hit_ratio_pct": 13.266666666666666,
+            "eviction_us": 193.54668575208197
+          },
+          {
+            "workload": "loop",
+            "capacity_pct": 4.0,
+            "capacity_objs": 55,
+            "policy": "Belady OPT",
+            "hit_ratio_pct": 22.458333333333332,
+            "eviction_us": 0.18871575493859963
+          },
+          {
+            "workload": "loop",
+            "capacity_pct": 6.0,
+            "capacity_objs": 83,
+            "policy": "LRU",
+            "hit_ratio_pct": 0.0,
+            "eviction_us": 0.4592415934894234
+          },
+          {
+            "workload": "loop",
+            "capacity_pct": 6.0,
+            "capacity_objs": 83,
+            "policy": "LFU",
+            "hit_ratio_pct": 0.0,
+            "eviction_us": 0.5216167483013123
+          },
+          {
+            "workload": "loop",
+            "capacity_pct": 6.0,
+            "capacity_objs": 83,
+            "policy": "ARC",
+            "hit_ratio_pct": 0.0,
+            "eviction_us": 1.2119500655292843
+          },
+          {
+            "workload": "loop",
+            "capacity_pct": 6.0,
+            "capacity_objs": 83,
+            "policy": "SIEVE",
+            "hit_ratio_pct": 0.0,
+            "eviction_us": 0.5699167086277157
+          },
+          {
+            "workload": "loop",
+            "capacity_pct": 6.0,
+            "capacity_objs": 83,
+            "policy": "ML-LightGBM (Pool k=32)",
+            "hit_ratio_pct": 21.058333333333334,
+            "eviction_us": 197.5808087680821
+          },
+          {
+            "workload": "loop",
+            "capacity_pct": 6.0,
+            "capacity_objs": 83,
+            "policy": "Belady OPT",
+            "hit_ratio_pct": 33.708333333333336,
+            "eviction_us": 0.16035201551309552
+          },
+          {
+            "workload": "loop",
+            "capacity_pct": 8.0,
+            "capacity_objs": 110,
+            "policy": "LRU",
+            "hit_ratio_pct": 0.0,
+            "eviction_us": 0.3756667089570935
+          },
+          {
+            "workload": "loop",
+            "capacity_pct": 8.0,
+            "capacity_objs": 110,
+            "policy": "LFU",
+            "hit_ratio_pct": 0.0,
+            "eviction_us": 0.6432251684600487
+          },
+          {
+            "workload": "loop",
+            "capacity_pct": 8.0,
+            "capacity_objs": 110,
+            "policy": "ARC",
+            "hit_ratio_pct": 0.0,
+            "eviction_us": 1.2284500553505495
+          },
+          {
+            "workload": "loop",
+            "capacity_pct": 8.0,
+            "capacity_objs": 110,
+            "policy": "SIEVE",
+            "hit_ratio_pct": 0.0,
+            "eviction_us": 0.48265004200705636
+          },
+          {
+            "workload": "loop",
+            "capacity_pct": 8.0,
+            "capacity_objs": 110,
+            "policy": "ML-LightGBM (Pool k=32)",
+            "hit_ratio_pct": 33.324999999999996,
+            "eviction_us": 200.05258081678508
+          },
+          {
+            "workload": "loop",
+            "capacity_pct": 8.0,
+            "capacity_objs": 110,
+            "policy": "Belady OPT",
+            "hit_ratio_pct": 44.50833333333333,
+            "eviction_us": 0.15952836127454123
+          },
+          {
+            "workload": "loop",
+            "capacity_pct": 10.0,
+            "capacity_objs": 138,
+            "policy": "LRU",
+            "hit_ratio_pct": 0.0,
+            "eviction_us": 0.44241657208961743
+          },
+          {
+            "workload": "loop",
+            "capacity_pct": 10.0,
+            "capacity_objs": 138,
+            "policy": "LFU",
+            "hit_ratio_pct": 0.0,
+            "eviction_us": 0.5632667889585719
+          },
+          {
+            "workload": "loop",
+            "capacity_pct": 10.0,
+            "capacity_objs": 138,
+            "policy": "ARC",
+            "hit_ratio_pct": 0.0,
+            "eviction_us": 2.9206669181197262
+          },
+          {
+            "workload": "loop",
+            "capacity_pct": 10.0,
+            "capacity_objs": 138,
+            "policy": "SIEVE",
+            "hit_ratio_pct": 0.0,
+            "eviction_us": 1.2177915632491931
+          },
+          {
+            "workload": "loop",
+            "capacity_pct": 10.0,
+            "capacity_objs": 138,
+            "policy": "ML-LightGBM (Pool k=32)",
+            "hit_ratio_pct": 46.65833333333333,
+            "eviction_us": 252.86363032964388
+          },
+          {
+            "workload": "loop",
+            "capacity_pct": 10.0,
+            "capacity_objs": 138,
+            "policy": "Belady OPT",
+            "hit_ratio_pct": 55.708333333333336,
+            "eviction_us": 0.2985134276606122
+          },
+          {
+            "workload": "loop",
+            "capacity_pct": 15.0,
+            "capacity_objs": 207,
+            "policy": "LRU",
+            "hit_ratio_pct": 0.0,
+            "eviction_us": 0.4759666189784184
+          },
+          {
+            "workload": "loop",
+            "capacity_pct": 15.0,
+            "capacity_objs": 207,
+            "policy": "LFU",
+            "hit_ratio_pct": 0.0,
+            "eviction_us": 0.5656583962263539
+          },
+          {
+            "workload": "loop",
+            "capacity_pct": 15.0,
+            "capacity_objs": 207,
+            "policy": "ARC",
+            "hit_ratio_pct": 0.0,
+            "eviction_us": 2.085066487779841
+          },
+          {
+            "workload": "loop",
+            "capacity_pct": 15.0,
+            "capacity_objs": 207,
+            "policy": "SIEVE",
+            "hit_ratio_pct": 0.0,
+            "eviction_us": 0.8143083687173203
+          },
+          {
+            "workload": "loop",
+            "capacity_pct": 15.0,
+            "capacity_objs": 207,
+            "policy": "ML-LightGBM (Pool k=32)",
+            "hit_ratio_pct": 78.925,
+            "eviction_us": 250.16168390572685
+          },
+          {
+            "workload": "loop",
+            "capacity_pct": 15.0,
+            "capacity_objs": 207,
+            "policy": "Belady OPT",
+            "hit_ratio_pct": 83.30833333333332,
+            "eviction_us": 0.26655066418970635
+          }
+        ]
+      },
+      "mixed": {
+        "title": "Mixed (Zipf \u03b1=0.85 + 25% Scan)",
+        "num_unique": 4107,
+        "rows": [
+          {
+            "workload": "mixed",
+            "capacity_pct": 1.0,
+            "capacity_objs": 41,
+            "policy": "LRU",
+            "hit_ratio_pct": 18.633333333333333,
+            "eviction_us": 0.9802745318762113
+          },
+          {
+            "workload": "mixed",
+            "capacity_pct": 1.0,
+            "capacity_objs": 41,
+            "policy": "LFU",
+            "hit_ratio_pct": 26.89166666666667,
+            "eviction_us": 1.3389715446724215
+          },
+          {
+            "workload": "mixed",
+            "capacity_pct": 1.0,
+            "capacity_objs": 41,
+            "policy": "ARC",
+            "hit_ratio_pct": 26.816666666666666,
+            "eviction_us": 2.6378954404511576
+          },
+          {
+            "workload": "mixed",
+            "capacity_pct": 1.0,
+            "capacity_objs": 41,
+            "policy": "SIEVE",
+            "hit_ratio_pct": 28.191666666666666,
+            "eviction_us": 0.9010788818478266
+          },
+          {
+            "workload": "mixed",
+            "capacity_pct": 1.0,
+            "capacity_objs": 41,
+            "policy": "ML-LightGBM (Pool k=32)",
+            "hit_ratio_pct": 29.191666666666666,
+            "eviction_us": 383.5374373011291
+          },
+          {
+            "workload": "mixed",
+            "capacity_pct": 1.0,
+            "capacity_objs": 41,
+            "policy": "Belady OPT",
+            "hit_ratio_pct": 37.38333333333333,
+            "eviction_us": 0.4187251208412035
+          },
+          {
+            "workload": "mixed",
+            "capacity_pct": 2.0,
+            "capacity_objs": 82,
+            "policy": "LRU",
+            "hit_ratio_pct": 25.991666666666667,
+            "eviction_us": 0.48039638527621087
+          },
+          {
+            "workload": "mixed",
+            "capacity_pct": 2.0,
+            "capacity_objs": 82,
+            "policy": "LFU",
+            "hit_ratio_pct": 34.55833333333334,
+            "eviction_us": 0.730472567397425
+          },
+          {
+            "workload": "mixed",
+            "capacity_pct": 2.0,
+            "capacity_objs": 82,
+            "policy": "ARC",
+            "hit_ratio_pct": 33.56666666666667,
+            "eviction_us": 1.8109007656403218
+          },
+          {
+            "workload": "mixed",
+            "capacity_pct": 2.0,
+            "capacity_objs": 82,
+            "policy": "SIEVE",
+            "hit_ratio_pct": 34.733333333333334,
+            "eviction_us": 0.6592567345727733
+          },
+          {
+            "workload": "mixed",
+            "capacity_pct": 2.0,
+            "capacity_objs": 82,
+            "policy": "ML-LightGBM (Pool k=32)",
+            "hit_ratio_pct": 34.983333333333334,
+            "eviction_us": 246.54507856127051
+          },
+          {
+            "workload": "mixed",
+            "capacity_pct": 2.0,
+            "capacity_objs": 82,
+            "policy": "Belady OPT",
+            "hit_ratio_pct": 44.88333333333333,
+            "eviction_us": 0.4429844838049176
+          },
+          {
+            "workload": "mixed",
+            "capacity_pct": 4.0,
+            "capacity_objs": 164,
+            "policy": "LRU",
+            "hit_ratio_pct": 33.108333333333334,
+            "eviction_us": 0.3700760486477136
+          },
+          {
+            "workload": "mixed",
+            "capacity_pct": 4.0,
+            "capacity_objs": 164,
+            "policy": "LFU",
+            "hit_ratio_pct": 41.5,
+            "eviction_us": 0.6575357604060758
+          },
+          {
+            "workload": "mixed",
+            "capacity_pct": 4.0,
+            "capacity_objs": 164,
+            "policy": "ARC",
+            "hit_ratio_pct": 41.041666666666664,
+            "eviction_us": 1.4199858264793566
+          },
+          {
+            "workload": "mixed",
+            "capacity_pct": 4.0,
+            "capacity_objs": 164,
+            "policy": "SIEVE",
+            "hit_ratio_pct": 41.516666666666666,
+            "eviction_us": 0.5122970446098111
+          },
+          {
+            "workload": "mixed",
+            "capacity_pct": 4.0,
+            "capacity_objs": 164,
+            "policy": "ML-LightGBM (Pool k=32)",
+            "hit_ratio_pct": 41.516666666666666,
+            "eviction_us": 235.93691955615142
+          },
+          {
+            "workload": "mixed",
+            "capacity_pct": 4.0,
+            "capacity_objs": 164,
+            "policy": "Belady OPT",
+            "hit_ratio_pct": 52.50833333333333,
+            "eviction_us": 0.47132791902273136
+          },
+          {
+            "workload": "mixed",
+            "capacity_pct": 6.0,
+            "capacity_objs": 246,
+            "policy": "LRU",
+            "hit_ratio_pct": 37.641666666666666,
+            "eviction_us": 0.36566883345987966
+          },
+          {
+            "workload": "mixed",
+            "capacity_pct": 6.0,
+            "capacity_objs": 246,
+            "policy": "LFU",
+            "hit_ratio_pct": 46.13333333333333,
+            "eviction_us": 0.5753865822259853
+          },
+          {
+            "workload": "mixed",
+            "capacity_pct": 6.0,
+            "capacity_objs": 246,
+            "policy": "ARC",
+            "hit_ratio_pct": 45.916666666666664,
+            "eviction_us": 2.187673310650217
+          },
+          {
+            "workload": "mixed",
+            "capacity_pct": 6.0,
+            "capacity_objs": 246,
+            "policy": "SIEVE",
+            "hit_ratio_pct": 46.13333333333333,
+            "eviction_us": 0.5094680631427223
+          },
+          {
+            "workload": "mixed",
+            "capacity_pct": 6.0,
+            "capacity_objs": 246,
+            "policy": "ML-LightGBM (Pool k=32)",
+            "hit_ratio_pct": 46.050000000000004,
+            "eviction_us": 230.92244341258842
+          },
+          {
+            "workload": "mixed",
+            "capacity_pct": 6.0,
+            "capacity_objs": 246,
+            "policy": "Belady OPT",
+            "hit_ratio_pct": 56.90833333333334,
+            "eviction_us": 0.3526978790140479
+          },
+          {
+            "workload": "mixed",
+            "capacity_pct": 10.0,
+            "capacity_objs": 411,
+            "policy": "LRU",
+            "hit_ratio_pct": 44.90833333333333,
+            "eviction_us": 0.44552998596441995
+          },
+          {
+            "workload": "mixed",
+            "capacity_pct": 10.0,
+            "capacity_objs": 411,
+            "policy": "LFU",
+            "hit_ratio_pct": 51.55833333333333,
+            "eviction_us": 0.4982795367174718
+          },
+          {
+            "workload": "mixed",
+            "capacity_pct": 10.0,
+            "capacity_objs": 411,
+            "policy": "ARC",
+            "hit_ratio_pct": 52.09166666666667,
+            "eviction_us": 1.6411897951695251
+          },
+          {
+            "workload": "mixed",
+            "capacity_pct": 10.0,
+            "capacity_objs": 411,
+            "policy": "SIEVE",
+            "hit_ratio_pct": 51.55833333333333,
+            "eviction_us": 0.5854635780432713
+          },
+          {
+            "workload": "mixed",
+            "capacity_pct": 10.0,
+            "capacity_objs": 411,
+            "policy": "ML-LightGBM (Pool k=32)",
+            "hit_ratio_pct": 51.83333333333333,
+            "eviction_us": 219.18062254614085
+          },
+          {
+            "workload": "mixed",
+            "capacity_pct": 10.0,
+            "capacity_objs": 411,
+            "policy": "Belady OPT",
+            "hit_ratio_pct": 61.69166666666667,
+            "eviction_us": 0.37354818938921164
+          },
+          {
+            "workload": "mixed",
+            "capacity_pct": 15.0,
+            "capacity_objs": 616,
+            "policy": "LRU",
+            "hit_ratio_pct": 50.46666666666667,
+            "eviction_us": 0.41532641817899585
+          },
+          {
+            "workload": "mixed",
+            "capacity_pct": 15.0,
+            "capacity_objs": 616,
+            "policy": "LFU",
+            "hit_ratio_pct": 56.09166666666666,
+            "eviction_us": 0.5383375676129276
+          },
+          {
+            "workload": "mixed",
+            "capacity_pct": 15.0,
+            "capacity_objs": 616,
+            "policy": "ARC",
+            "hit_ratio_pct": 56.641666666666666,
+            "eviction_us": 1.448683284331194
+          },
+          {
+            "workload": "mixed",
+            "capacity_pct": 15.0,
+            "capacity_objs": 616,
+            "policy": "SIEVE",
+            "hit_ratio_pct": 56.09166666666666,
+            "eviction_us": 0.5281838603617515
+          },
+          {
+            "workload": "mixed",
+            "capacity_pct": 15.0,
+            "capacity_objs": 616,
+            "policy": "ML-LightGBM (Pool k=32)",
+            "hit_ratio_pct": 56.425000000000004,
+            "eviction_us": 225.9533560087131
+          },
+          {
+            "workload": "mixed",
+            "capacity_pct": 15.0,
+            "capacity_objs": 616,
+            "policy": "Belady OPT",
+            "hit_ratio_pct": 64.35,
+            "eviction_us": 0.4517065516580288
+          },
+          {
+            "workload": "mixed",
+            "capacity_pct": 20.0,
+            "capacity_objs": 821,
+            "policy": "LRU",
+            "hit_ratio_pct": 54.225,
+            "eviction_us": 0.35272154459604665
+          },
+          {
+            "workload": "mixed",
+            "capacity_pct": 20.0,
+            "capacity_objs": 821,
+            "policy": "LFU",
+            "hit_ratio_pct": 58.699999999999996,
+            "eviction_us": 0.6663837231270205
+          },
+          {
+            "workload": "mixed",
+            "capacity_pct": 20.0,
+            "capacity_objs": 821,
+            "policy": "ARC",
+            "hit_ratio_pct": 59.333333333333336,
+            "eviction_us": 1.2286883859024917
+          },
+          {
+            "workload": "mixed",
+            "capacity_pct": 20.0,
+            "capacity_objs": 821,
+            "policy": "SIEVE",
+            "hit_ratio_pct": 58.699999999999996,
+            "eviction_us": 0.4918685584510222
+          },
+          {
+            "workload": "mixed",
+            "capacity_pct": 20.0,
+            "capacity_objs": 821,
+            "policy": "ML-LightGBM (Pool k=32)",
+            "hit_ratio_pct": 57.75,
+            "eviction_us": 447.48518820089714
+          },
+          {
+            "workload": "mixed",
+            "capacity_pct": 20.0,
+            "capacity_objs": 821,
+            "policy": "Belady OPT",
+            "hit_ratio_pct": 65.77499999999999,
+            "eviction_us": 0.4626246813674724
+          }
+        ]
+      }
+    },
+    "model_diagnostics": {
+      "zipf": {
+        "title": "Zipfian (\u03b1 = 0.90)",
+        "metrics": {
+          "mae": 1.0833439821785087,
+          "rmse": 1.3395087818496052,
+          "r2": 0.557099309913653,
+          "corr": 0.7601155598245101
+        },
+        "feature_importance": {
+          "log_recency": 0.0091180940255131,
+          "freq_total": 0.1090613813020506,
+          "edc_short": 0.013875691230481269,
+          "edc_long": 0.7343438024464507,
+          "log_delta_1": 0.016709112382132737,
+          "log_delta_2": 0.013778329049234577,
+          "log_delta_3": 0.010882761474193267,
+          "log_mean_delta": 0.07435583137707769,
+          "log_delta_std": 0.01075358171840596,
+          "delta_trend": 0.007121414994460096,
+          "log_size": 0.0,
+          "seen_before": 0.0
+        }
+      },
+      "loop": {
+        "title": "Looping + 10% Scan (L = 220)",
+        "metrics": {
+          "mae": 0.7580895067754171,
+          "rmse": 1.0930703918571536,
+          "r2": 0.5672975502364522,
+          "corr": 0.820796771219592
+        },
+        "feature_importance": {
+          "log_recency": 0.17158929717290683,
+          "freq_total": 0.7155402839487564,
+          "edc_short": 0.05549974008617466,
+          "edc_long": 0.05341443840455405,
+          "log_delta_1": 0.0001761057019313603,
+          "log_delta_2": 0.0012483290984869203,
+          "log_delta_3": 0.0009624162961827184,
+          "log_mean_delta": 0.00035092104028272385,
+          "log_delta_std": 0.001020873756348717,
+          "delta_trend": 0.0001975944943756322,
+          "log_size": 0.0,
+          "seen_before": 0.0
+        }
+      },
+      "mixed": {
+        "title": "Mixed (Zipf \u03b1=0.85 + 25% Scan)",
+        "metrics": {
+          "mae": 1.2448876795642643,
+          "rmse": 1.4688560328757356,
+          "r2": 0.5055975711546861,
+          "corr": 0.7694230598627342
+        },
+        "feature_importance": {
+          "log_recency": 0.009377470508666764,
+          "freq_total": 0.12082688213962026,
+          "edc_short": 0.011656339416373814,
+          "edc_long": 0.7256663086064816,
+          "log_delta_1": 0.02193946743960479,
+          "log_delta_2": 0.014069626042938255,
+          "log_delta_3": 0.014224664955317705,
+          "log_mean_delta": 0.061034664729084726,
+          "log_delta_std": 0.01284834822322127,
+          "delta_trend": 0.008356227938690829,
+          "log_size": 0.0,
+          "seen_before": 0.0
+        }
+      }
+    }
+  },
+  "experiment_2": {
+    "title": "CDN-like Variable-Size Zipfian (\u03b1=0.90)",
+    "unique_mb": 51.3668212890625,
+    "rows": [
+      {
+        "capacity_pct": 1.0,
+        "capacity_mb": 0.5136680603027344,
+        "policy": "LRU",
+        "byte_hit_ratio_pct": 6.451892793502134,
+        "object_hit_ratio_pct": 27.250000000000004
+      },
+      {
+        "capacity_pct": 1.0,
+        "capacity_mb": 0.5136680603027344,
+        "policy": "LFU",
+        "byte_hit_ratio_pct": 8.528794220435678,
+        "object_hit_ratio_pct": 38.15833333333333
+      },
+      {
+        "capacity_pct": 1.0,
+        "capacity_mb": 0.5136680603027344,
+        "policy": "ARC",
+        "byte_hit_ratio_pct": 9.373920821073861,
+        "object_hit_ratio_pct": 42.15833333333333
+      },
+      {
+        "capacity_pct": 1.0,
+        "capacity_mb": 0.5136680603027344,
+        "policy": "SIEVE",
+        "byte_hit_ratio_pct": 8.07851760529333,
+        "object_hit_ratio_pct": 35.80833333333333
+      },
+      {
+        "capacity_pct": 1.0,
+        "capacity_mb": 0.5136680603027344,
+        "policy": "ML-LightGBM (Pool k=32)",
+        "byte_hit_ratio_pct": 10.345527191855567,
+        "object_hit_ratio_pct": 46.541666666666664
+      },
+      {
+        "capacity_pct": 1.0,
+        "capacity_mb": 0.5136680603027344,
+        "policy": "ML-LightGBM (Byte-Aware)",
+        "byte_hit_ratio_pct": 10.373888014034506,
+        "object_hit_ratio_pct": 47.94166666666666
+      },
+      {
+        "capacity_pct": 1.0,
+        "capacity_mb": 0.5136680603027344,
+        "policy": "Belady OPT",
+        "byte_hit_ratio_pct": 13.165594394485655,
+        "object_hit_ratio_pct": 47.8
+      },
+      {
+        "capacity_pct": 2.0,
+        "capacity_mb": 1.0273361206054688,
+        "policy": "LRU",
+        "byte_hit_ratio_pct": 9.258362341662869,
+        "object_hit_ratio_pct": 36.25
+      },
+      {
+        "capacity_pct": 2.0,
+        "capacity_mb": 1.0273361206054688,
+        "policy": "LFU",
+        "byte_hit_ratio_pct": 13.525737985716852,
+        "object_hit_ratio_pct": 55.825
+      },
+      {
+        "capacity_pct": 2.0,
+        "capacity_mb": 1.0273361206054688,
+        "policy": "ARC",
+        "byte_hit_ratio_pct": 12.678409860069342,
+        "object_hit_ratio_pct": 53.35833333333333
+      },
+      {
+        "capacity_pct": 2.0,
+        "capacity_mb": 1.0273361206054688,
+        "policy": "SIEVE",
+        "byte_hit_ratio_pct": 13.022711104664817,
+        "object_hit_ratio_pct": 54.900000000000006
+      },
+      {
+        "capacity_pct": 2.0,
+        "capacity_mb": 1.0273361206054688,
+        "policy": "ML-LightGBM (Pool k=32)",
+        "byte_hit_ratio_pct": 14.132711380934621,
+        "object_hit_ratio_pct": 60.11666666666666
+      },
+      {
+        "capacity_pct": 2.0,
+        "capacity_mb": 1.0273361206054688,
+        "policy": "ML-LightGBM (Byte-Aware)",
+        "byte_hit_ratio_pct": 14.57564957937922,
+        "object_hit_ratio_pct": 63.96666666666667
+      },
+      {
+        "capacity_pct": 2.0,
+        "capacity_mb": 1.0273361206054688,
+        "policy": "Belady OPT",
+        "byte_hit_ratio_pct": 21.692446092854283,
+        "object_hit_ratio_pct": 62.8
+      },
+      {
+        "capacity_pct": 5.0,
+        "capacity_mb": 2.5683412551879883,
+        "policy": "LRU",
+        "byte_hit_ratio_pct": 13.616863854240052,
+        "object_hit_ratio_pct": 48.75833333333333
+      },
+      {
+        "capacity_pct": 5.0,
+        "capacity_mb": 2.5683412551879883,
+        "policy": "LFU",
+        "byte_hit_ratio_pct": 17.520772035970328,
+        "object_hit_ratio_pct": 63.59166666666667
+      },
+      {
+        "capacity_pct": 5.0,
+        "capacity_mb": 2.5683412551879883,
+        "policy": "ARC",
+        "byte_hit_ratio_pct": 17.620229165803323,
+        "object_hit_ratio_pct": 63.35833333333334
+      },
+      {
+        "capacity_pct": 5.0,
+        "capacity_mb": 2.5683412551879883,
+        "policy": "SIEVE",
+        "byte_hit_ratio_pct": 17.628517259956073,
+        "object_hit_ratio_pct": 63.61666666666667
+      },
+      {
+        "capacity_pct": 5.0,
+        "capacity_mb": 2.5683412551879883,
+        "policy": "ML-LightGBM (Pool k=32)",
+        "byte_hit_ratio_pct": 19.885037227356236,
+        "object_hit_ratio_pct": 70.55
+      },
+      {
+        "capacity_pct": 5.0,
+        "capacity_mb": 2.5683412551879883,
+        "policy": "ML-LightGBM (Byte-Aware)",
+        "byte_hit_ratio_pct": 20.359746453386375,
+        "object_hit_ratio_pct": 74.35833333333333
+      },
+      {
+        "capacity_pct": 5.0,
+        "capacity_mb": 2.5683412551879883,
+        "policy": "Belady OPT",
+        "byte_hit_ratio_pct": 33.222480074040305,
+        "object_hit_ratio_pct": 74.125
+      },
+      {
+        "capacity_pct": 10.0,
+        "capacity_mb": 5.136682510375977,
+        "policy": "LRU",
+        "byte_hit_ratio_pct": 20.181120757531808,
+        "object_hit_ratio_pct": 59.516666666666666
+      },
+      {
+        "capacity_pct": 10.0,
+        "capacity_mb": 5.136682510375977,
+        "policy": "LFU",
+        "byte_hit_ratio_pct": 23.383303634329287,
+        "object_hit_ratio_pct": 69.05833333333334
+      },
+      {
+        "capacity_pct": 10.0,
+        "capacity_mb": 5.136682510375977,
+        "policy": "ARC",
+        "byte_hit_ratio_pct": 22.32885948917713,
+        "object_hit_ratio_pct": 69.34166666666667
+      },
+      {
+        "capacity_pct": 10.0,
+        "capacity_mb": 5.136682510375977,
+        "policy": "SIEVE",
+        "byte_hit_ratio_pct": 23.486343638197063,
+        "object_hit_ratio_pct": 69.06666666666666
+      },
+      {
+        "capacity_pct": 10.0,
+        "capacity_mb": 5.136682510375977,
+        "policy": "ML-LightGBM (Pool k=32)",
+        "byte_hit_ratio_pct": 25.297853383614438,
+        "object_hit_ratio_pct": 74.99166666666667
+      },
+      {
+        "capacity_pct": 10.0,
+        "capacity_mb": 5.136682510375977,
+        "policy": "ML-LightGBM (Byte-Aware)",
+        "byte_hit_ratio_pct": 26.52341213929524,
+        "object_hit_ratio_pct": 79.57499999999999
+      },
+      {
+        "capacity_pct": 10.0,
+        "capacity_mb": 5.136682510375977,
+        "policy": "Belady OPT",
+        "byte_hit_ratio_pct": 41.95696579779813,
+        "object_hit_ratio_pct": 78.94166666666666
+      },
+      {
+        "capacity_pct": 15.0,
+        "capacity_mb": 7.705022811889648,
+        "policy": "LRU",
+        "byte_hit_ratio_pct": 25.480493625074246,
+        "object_hit_ratio_pct": 66.125
+      },
+      {
+        "capacity_pct": 15.0,
+        "capacity_mb": 7.705022811889648,
+        "policy": "LFU",
+        "byte_hit_ratio_pct": 27.90191213238849,
+        "object_hit_ratio_pct": 73.825
+      },
+      {
+        "capacity_pct": 15.0,
+        "capacity_mb": 7.705022811889648,
+        "policy": "ARC",
+        "byte_hit_ratio_pct": 26.62986234856961,
+        "object_hit_ratio_pct": 72.50833333333333
+      },
+      {
+        "capacity_pct": 15.0,
+        "capacity_mb": 7.705022811889648,
+        "policy": "SIEVE",
+        "byte_hit_ratio_pct": 27.90191213238849,
+        "object_hit_ratio_pct": 73.825
+      },
+      {
+        "capacity_pct": 15.0,
+        "capacity_mb": 7.705022811889648,
+        "policy": "ML-LightGBM (Pool k=32)",
+        "byte_hit_ratio_pct": 28.5952198416974,
+        "object_hit_ratio_pct": 77.9
+      },
+      {
+        "capacity_pct": 15.0,
+        "capacity_mb": 7.705022811889648,
+        "policy": "ML-LightGBM (Byte-Aware)",
+        "byte_hit_ratio_pct": 30.377030583067423,
+        "object_hit_ratio_pct": 82.075
+      },
+      {
+        "capacity_pct": 15.0,
+        "capacity_mb": 7.705022811889648,
+        "policy": "Belady OPT",
+        "byte_hit_ratio_pct": 48.136042158772256,
+        "object_hit_ratio_pct": 82.65833333333333
+      },
+      {
+        "capacity_pct": 25.0,
+        "capacity_mb": 12.841705322265625,
+        "policy": "LRU",
+        "byte_hit_ratio_pct": 33.24894154130924,
+        "object_hit_ratio_pct": 73.725
+      },
+      {
+        "capacity_pct": 25.0,
+        "capacity_mb": 12.841705322265625,
+        "policy": "LFU",
+        "byte_hit_ratio_pct": 35.36132637133424,
+        "object_hit_ratio_pct": 78.78333333333333
+      },
+      {
+        "capacity_pct": 25.0,
+        "capacity_mb": 12.841705322265625,
+        "policy": "ARC",
+        "byte_hit_ratio_pct": 34.77736107082177,
+        "object_hit_ratio_pct": 77.06666666666668
+      },
+      {
+        "capacity_pct": 25.0,
+        "capacity_mb": 12.841705322265625,
+        "policy": "SIEVE",
+        "byte_hit_ratio_pct": 35.36132637133424,
+        "object_hit_ratio_pct": 78.78333333333333
+      },
+      {
+        "capacity_pct": 25.0,
+        "capacity_mb": 12.841705322265625,
+        "policy": "ML-LightGBM (Pool k=32)",
+        "byte_hit_ratio_pct": 37.313992720290635,
+        "object_hit_ratio_pct": 81.44166666666666
+      },
+      {
+        "capacity_pct": 25.0,
+        "capacity_mb": 12.841705322265625,
+        "policy": "ML-LightGBM (Byte-Aware)",
+        "byte_hit_ratio_pct": 37.819998135178814,
+        "object_hit_ratio_pct": 84.98333333333333
+      },
+      {
+        "capacity_pct": 25.0,
+        "capacity_mb": 12.841705322265625,
+        "policy": "Belady OPT",
+        "byte_hit_ratio_pct": 56.19086099484757,
+        "object_hit_ratio_pct": 86.11666666666666
+      },
+      {
+        "capacity_pct": 35.0,
+        "capacity_mb": 17.9783878326416,
+        "policy": "LRU",
+        "byte_hit_ratio_pct": 40.05761088779302,
+        "object_hit_ratio_pct": 78.425
+      },
+      {
+        "capacity_pct": 35.0,
+        "capacity_mb": 17.9783878326416,
+        "policy": "LFU",
+        "byte_hit_ratio_pct": 42.34603138424986,
+        "object_hit_ratio_pct": 81.925
+      },
+      {
+        "capacity_pct": 35.0,
+        "capacity_mb": 17.9783878326416,
+        "policy": "ARC",
+        "byte_hit_ratio_pct": 41.77721775586038,
+        "object_hit_ratio_pct": 80.34166666666667
+      },
+      {
+        "capacity_pct": 35.0,
+        "capacity_mb": 17.9783878326416,
+        "policy": "SIEVE",
+        "byte_hit_ratio_pct": 42.34603138424986,
+        "object_hit_ratio_pct": 81.925
+      },
+      {
+        "capacity_pct": 35.0,
+        "capacity_mb": 17.9783878326416,
+        "policy": "ML-LightGBM (Pool k=32)",
+        "byte_hit_ratio_pct": 43.594080228751395,
+        "object_hit_ratio_pct": 83.73333333333333
+      },
+      {
+        "capacity_pct": 35.0,
+        "capacity_mb": 17.9783878326416,
+        "policy": "ML-LightGBM (Byte-Aware)",
+        "byte_hit_ratio_pct": 45.34839349108339,
+        "object_hit_ratio_pct": 86.425
+      },
+      {
+        "capacity_pct": 35.0,
+        "capacity_mb": 17.9783878326416,
+        "policy": "Belady OPT",
+        "byte_hit_ratio_pct": 60.24943710027213,
+        "object_hit_ratio_pct": 87.63333333333333
+      }
+    ]
+  },
+  "experiment_3": {
+    "capacity_objs": 133,
+    "pool_rows": [
+      {
+        "k": 4,
+        "hit_ratio_pct": 52.842592592592595,
+        "eviction_us": 69.43595159620386,
+        "avg_req_us": 34.441537039432056
+      },
+      {
+        "k": 8,
+        "hit_ratio_pct": 54.601851851851855,
+        "eviction_us": 97.91319604551633,
+        "avg_req_us": 46.198185187272934
+      },
+      {
+        "k": 16,
+        "hit_ratio_pct": 55.15740740740741,
+        "eviction_us": 152.02409662990908,
+        "avg_req_us": 70.07836110898535
+      },
+      {
+        "k": 32,
+        "hit_ratio_pct": 55.39814814814815,
+        "eviction_us": 253.08820800764886,
+        "avg_req_us": 114.9215185163215
+      },
+      {
+        "k": 64,
+        "hit_ratio_pct": 55.53703703703704,
+        "eviction_us": 438.4283843370343,
+        "avg_req_us": 197.07392592897156
+      },
+      {
+        "k": 128,
+        "hit_ratio_pct": 55.51851851851852,
+        "eviction_us": 807.0167777782615,
+        "avg_req_us": 361.30952778168853
+      }
+    ],
+    "heap": {
+      "hit_ratio_pct": 54.129629629629626,
+      "eviction_us": 92.92557489998838,
+      "avg_req_us": 44.70405555265542
+    },
+    "baselines": {
+      "LRU": {
+        "hit_ratio_pct": 46.43518518518518,
+        "eviction_us": 0.383699145377352
+      },
+      "SIEVE": {
+        "hit_ratio_pct": 54.25,
+        "eviction_us": 0.6308435906117574
+      },
+      "ARC": {
+        "hit_ratio_pct": 53.54629629629629,
+        "eviction_us": 1.540143451753106
+      }
+    },
+    "memory_rows": [
+      {
+        "policy": "LRU",
+        "cached_objects": 500,
+        "total_bytes": 106544,
+        "bytes_per_object": 213.088
+      },
+      {
+        "policy": "LFU",
+        "cached_objects": 500,
+        "total_bytes": 190600,
+        "bytes_per_object": 381.2
+      },
+      {
+        "policy": "ARC",
+        "cached_objects": 500,
+        "total_bytes": 122936,
+        "bytes_per_object": 245.872
+      },
+      {
+        "policy": "SIEVE",
+        "cached_objects": 500,
+        "total_bytes": 106112,
+        "bytes_per_object": 212.224
+      },
+      {
+        "policy": "ML-Pool (k=32)",
+        "cached_objects": 500,
+        "total_bytes": 478760,
+        "bytes_per_object": 957.52
+      },
+      {
+        "policy": "ML-Heap",
+        "cached_objects": 500,
+        "total_bytes": 1087840,
+        "bytes_per_object": 2175.68
+      }
+    ]
+  },
+  "experiment_4": {
+    "title": "Concept Drift: Zipf -> Seq/Loop Scan -> Shifted Zipf",
+    "capacity_objs": 160,
+    "window_size": 1000,
+    "total_requests": 30000,
+    "phase_boundaries": [
+      [
+        0,
+        "Phase 1: Zipf (a=0.95)"
+      ],
+      [
+        10000,
+        "Phase 2: Seq/Loop Scan"
+      ],
+      [
+        20000,
+        "Phase 3: Shifted Zipf (a=1.05)"
+      ]
+    ],
+    "series": {
+      "LRU": {
+        "positions": [
+          1000,
+          2000,
+          3000,
+          4000,
+          5000,
+          6000,
+          7000,
+          8000,
+          9000,
+          10000,
+          11000,
+          12000,
+          13000,
+          14000,
+          15000,
+          16000,
+          17000,
+          18000,
+          19000,
+          20000,
+          21000,
+          22000,
+          23000,
+          24000,
+          25000,
+          26000,
+          27000,
+          28000,
+          29000,
+          30000
+        ],
+        "hit_ratios": [
+          55.0,
+          57.0,
+          58.8,
+          58.4,
+          60.7,
+          59.3,
+          60.5,
+          57.9,
+          58.8,
+          57.9,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          62.7,
+          69.5,
+          70.5,
+          68.4,
+          64.8,
+          66.4,
+          66.6,
+          67.2,
+          68.0,
+          67.5
+        ],
+        "retrain_events": [],
+        "overall_hr_pct": 41.86333333333334
+      },
+      "SIEVE": {
+        "positions": [
+          1000,
+          2000,
+          3000,
+          4000,
+          5000,
+          6000,
+          7000,
+          8000,
+          9000,
+          10000,
+          11000,
+          12000,
+          13000,
+          14000,
+          15000,
+          16000,
+          17000,
+          18000,
+          19000,
+          20000,
+          21000,
+          22000,
+          23000,
+          24000,
+          25000,
+          26000,
+          27000,
+          28000,
+          29000,
+          30000
+        ],
+        "hit_ratios": [
+          56.5,
+          62.4,
+          66.3,
+          67.0,
+          68.9,
+          66.7,
+          65.3,
+          65.1,
+          66.3,
+          66.3,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          39.9,
+          57.7,
+          73.3,
+          74.2,
+          70.0,
+          73.4,
+          72.3,
+          73.5,
+          75.7,
+          74.5
+        ],
+        "retrain_events": [],
+        "overall_hr_pct": 44.51
+      },
+      "ARC": {
+        "positions": [
+          1000,
+          2000,
+          3000,
+          4000,
+          5000,
+          6000,
+          7000,
+          8000,
+          9000,
+          10000,
+          11000,
+          12000,
+          13000,
+          14000,
+          15000,
+          16000,
+          17000,
+          18000,
+          19000,
+          20000,
+          21000,
+          22000,
+          23000,
+          24000,
+          25000,
+          26000,
+          27000,
+          28000,
+          29000,
+          30000
+        ],
+        "hit_ratios": [
+          56.7,
+          62.7,
+          66.2,
+          64.5,
+          66.5,
+          66.2,
+          64.2,
+          63.9,
+          63.6,
+          63.1,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          59.0,
+          71.3,
+          75.0,
+          74.6,
+          70.3,
+          70.8,
+          71.8,
+          71.4,
+          72.2,
+          71.2
+        ],
+        "retrain_events": [],
+        "overall_hr_pct": 44.84
+      },
+      "ML-LightGBM (Static)": {
+        "positions": [
+          1000,
+          2000,
+          3000,
+          4000,
+          5000,
+          6000,
+          7000,
+          8000,
+          9000,
+          10000,
+          11000,
+          12000,
+          13000,
+          14000,
+          15000,
+          16000,
+          17000,
+          18000,
+          19000,
+          20000,
+          21000,
+          22000,
+          23000,
+          24000,
+          25000,
+          26000,
+          27000,
+          28000,
+          29000,
+          30000
+        ],
+        "hit_ratios": [
+          56.5,
+          63.7,
+          67.8,
+          66.9,
+          65.4,
+          64.5,
+          61.3,
+          59.0,
+          57.9,
+          56.8,
+          0.0,
+          0.3,
+          0.4,
+          3.5,
+          5.1,
+          5.3,
+          5.8,
+          5.1,
+          5.2,
+          5.3,
+          45.2,
+          57.5,
+          59.6,
+          61.6,
+          57.5,
+          58.7,
+          58.9,
+          59.5,
+          60.4,
+          58.5
+        ],
+        "retrain_events": [],
+        "overall_hr_pct": 41.10666666666667
+      },
+      "ML-LightGBM (Adaptive)": {
+        "positions": [
+          1000,
+          2000,
+          3000,
+          4000,
+          5000,
+          6000,
+          7000,
+          8000,
+          9000,
+          10000,
+          11000,
+          12000,
+          13000,
+          14000,
+          15000,
+          16000,
+          17000,
+          18000,
+          19000,
+          20000,
+          21000,
+          22000,
+          23000,
+          24000,
+          25000,
+          26000,
+          27000,
+          28000,
+          29000,
+          30000
+        ],
+        "hit_ratios": [
+          56.5,
+          63.7,
+          67.8,
+          66.9,
+          65.4,
+          64.5,
+          61.3,
+          59.0,
+          57.9,
+          56.8,
+          0.0,
+          0.3,
+          0.4,
+          3.5,
+          23.2,
+          27.2,
+          26.3,
+          26.1,
+          24.1,
+          28.0,
+          34.5,
+          34.5,
+          35.2,
+          70.7,
+          69.7,
+          71.8,
+          71.5,
+          70.1,
+          71.3,
+          68.0
+        ],
+        "retrain_events": [
+          13999,
+          22999
+        ],
+        "overall_hr_pct": 45.873333333333335
+      },
+      "Belady OPT": {
+        "positions": [
+          1000,
+          2000,
+          3000,
+          4000,
+          5000,
+          6000,
+          7000,
+          8000,
+          9000,
+          10000,
+          11000,
+          12000,
+          13000,
+          14000,
+          15000,
+          16000,
+          17000,
+          18000,
+          19000,
+          20000,
+          21000,
+          22000,
+          23000,
+          24000,
+          25000,
+          26000,
+          27000,
+          28000,
+          29000,
+          30000
+        ],
+        "hit_ratios": [
+          62.3,
+          76.1,
+          78.7,
+          77.5,
+          78.9,
+          78.4,
+          79.1,
+          75.4,
+          76.9,
+          77.7,
+          22.0,
+          38.0,
+          38.0,
+          38.0,
+          38.0,
+          38.0,
+          38.0,
+          38.0,
+          38.0,
+          38.0,
+          67.0,
+          83.8,
+          82.8,
+          83.8,
+          79.5,
+          81.6,
+          81.2,
+          81.8,
+          84.2,
+          81.7
+        ],
+        "retrain_events": [],
+        "overall_hr_pct": 64.41333333333333
+      }
+    },
+    "summary": [
+      {
+        "policy": "LRU",
+        "overall_hr_pct": 41.86333333333334,
+        "retrain_count": 0
+      },
+      {
+        "policy": "SIEVE",
+        "overall_hr_pct": 44.51,
+        "retrain_count": 0
+      },
+      {
+        "policy": "ARC",
+        "overall_hr_pct": 44.84,
+        "retrain_count": 0
+      },
+      {
+        "policy": "ML-LightGBM (Static)",
+        "overall_hr_pct": 41.10666666666667,
+        "retrain_count": 0
+      },
+      {
+        "policy": "ML-LightGBM (Adaptive)",
+        "overall_hr_pct": 45.873333333333335,
+        "retrain_count": 2
+      },
+      {
+        "policy": "Belady OPT",
+        "overall_hr_pct": 64.41333333333333,
+        "retrain_count": 0
+      }
+    ]
+  }
+}

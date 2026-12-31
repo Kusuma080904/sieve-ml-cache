@@ -1,0 +1,41 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE / OS junk
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Secrets / env
+.env
+.env.*
+
+# Large downloaded real-world traces (keep README & tiny smoke samples)
+data/*
+!data/README.md
+!data/sample_wikimedia.txt
+!data/sample_msr.csv
+
+# LaTeX build artifacts
+latex/*.aux
+latex/*.bbl
+latex/*.blg
+latex/*.log
+latex/*.out
+latex/*.toc
+latex/*.nav
+latex/*.snm
+latex/*.fls
+latex/*.fdb_latexmk
+latex/*.synctex.gz
